@@ -1,0 +1,189 @@
+:root {
+    --color1: #f0f0f0;
+    --color2: #333;
+    --color3: #555;
+    --color4: #3ae4b1;
+    --colorLinear: linear-gradient(purple, aqua);
+    --fontFamily: "Cascadia Code", sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--color1);
+    font-family: var(--fontFamily);
+}
+
+/* HERO */
+#inicio {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    background: var(--color2);
+    opacity: 1;
+    transition: opacity 1s ease-in-out;
+}
+
+#imgHero {
+    width: 300px; /* diminuí pra não quebrar tela */
+    height: 300px;
+    border-radius: 50%;
+    margin-top: 20px;
+    animation: rodar 1s ease-in-out;
+}
+@keyframes rodar{
+    from{
+        transform:rotate(0deg);
+    }
+    to{
+        transform:rotate(360deg);
+    }
+}
+
+#titulo {
+    margin-top: 50px;
+    text-align: center;
+    font-size: 2rem;
+
+    background: var(--colorLinear);
+    text-transform: uppercase;
+
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+
+    animation: efeito 1s ease-in-out;
+}
+
+@keyframes efeito {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+        transform: translateY(-10px);
+    }
+}
+
+/* HEADER */
+header {
+    background: var(--color3);
+    color: var(--color4);
+    padding: 20px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    border-radius: 20px;
+}
+
+header #logo {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+}
+
+header nav ul {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+}
+
+header nav ul li a {
+    text-decoration: none;
+    color: var(--color1);
+    font-weight: bold; /* CORREÇÃO */
+}
+
+/* 🔴 ERRO AQUI: era "houver" */
+header nav ul li a:hover {
+    color: var(--color4);
+    text-decoration: underline;
+    text-transform: uppercase;
+}
+
+/* BOTÃO DE COR */
+.cor {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--colorLinear);
+    cursor: pointer;
+}
+
+/* TEXTO */
+#texto {
+    margin-top: 100px;
+    text-align: center;
+    font-size: 2rem;
+
+    background: var(--colorLinear);
+    text-transform: uppercase;
+
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+/* =========================================
+   CONFIGURAÇÃO DO MENU HAMBURGUER (PC)
+========================================= */
+/* Esconde o botão no computador e define o layout das linhas */
+.menu-hamburguer {
+    display: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 5px; /* Espaço entre as 3 linhas */
+}
+
+/* Dá forma, cor e tamanho para as 3 linhas do botão */
+.menu-hamburguer span {
+    width: 30px;
+    height: 4px;
+    background-color: var(--color1); /* Usei a cor clarinha para destacar no fundo escuro */
+    border-radius: 2px;
+}
+
+
+/* =========================================
+   RESPONSIVIDADE (CELULARES)
+========================================= */
+@media (max-width: 768px) {
+    /* 1. Mostra o botão hambúrguer */
+    .menu-hamburguer {
+        display: flex;
+    }
+
+    /* 2. Esconde apenas a lista de links (ul), e não o nav inteiro */
+    header nav ul {
+        display: none; 
+        flex-direction: column;
+        position: absolute;
+        top: 80px;
+        right: 20px; /* Alinhado à direita fica melhor que left/margin */
+        background: var(--color3); /* Fundo escuro para combinar com o header */
+        padding: 20px;
+        border-radius: 10px;
+        text-align: center;
+        gap: 15px;
+    }
+
+    /* 3. Classe que o JavaScript vai injetar para mostrar o menu */
+    /* ATENÇÃO: Seu JavaScript precisa estar com a palavra 'active' */
+    header nav ul.active {
+        display: flex;
+    }
+}
+.open span:nth-child(1){transform:rotate(45deg)translate(5px, 5px);}
+.open spac:nth-child(2){opacity: 0}
+.open span:nth-child(3){transform:rotate(45deg)translate(7px, -7px);}
